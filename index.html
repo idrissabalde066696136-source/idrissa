@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeRush - Test de Vitesse de Frappe</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ TypeRush</h1>
+            <p>Testez et améliorez votre vitesse de frappe au clavier !</p>
+        </header>
+
+        <section class="controls">
+            <div class="control-group">
+                <label for="level-select">Niveau :</label>
+                <select id="level-select">
+                    <option value="facile">Facile</option>
+                    <option value="moyen" selected>Moyen</option>
+                    <option value="difficile">Difficile</option>
+                </select>
+            </div>
+            <div class="high-score-display">
+                🏆 Meilleur Score : <span id="best-wpm">0</span> WPM
+            </div>
+        </section>
+
+        <div class="live-stats">
+            Temps écoulé : <span id="live-timer">0</span>s
+        </div>
+
+        <main class="game-area">
+            <div id="text-display" class="text-display">Sélectionnez un niveau pour commencer...</div>
+            
+            <textarea id="text-input" placeholder="Commencez à taper ici pour lancer le chronomètre..." autocomplete="off" autofocus></textarea>
+        </main>
+
+        <button id="btn-restart" class="btn">Nouveau Test 🔄</button>
+    </div>
+
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎉 Test Terminé !</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-val" id="res-wpm">0</span>
+                    <span class="stat-lbl">WPM (Mots/min)</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-val" id="res-accuracy">0%</span>
+                    <span class="stat-lbl">Précision</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-val" id="res-time">0s</span>
+                    <span class="stat-lbl">Temps total</span>
+                </div>
+            </div>
+            <p id="performance-message"></p>
+            <button id="btn-close-modal" class="btn">Fermer</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
